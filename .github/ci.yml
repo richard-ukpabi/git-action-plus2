@@ -1,0 +1,44 @@
+name: Real CI Pipeline
+
+# Workflow-level environment variables
+env:
+  APP_ENV: production
+  BUILD_DIR: dist
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Setup Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    - name: Install dependencies
+      run: npm install
+
+    # Build step
+    - id: build-step
+      name: Build TypeScript
+      run: |
+        echo "Building for environment: $APP_ENV"
+        npm run build
+        echo "::set-output name=buildPath::$BUILD_DIR"
+
+    # Test step
+    - name: Run Jest tests
+      run: npm test
+
+    # Use secret + output
+    - name: Use secret and output
+      run: |
+        echo "Secret token: ${{ secrets.ACCESS_TOKEN }}"
+        echo "Build output directory: ${{ steps.build-step.outputs.buildPath }}"
