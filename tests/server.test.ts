@@ -1,5 +1,5 @@
 import request from 'supertest';
-import app from '../src/server';
+import app from '../my-app/src/server';
 
 describe('GET /', () => {
   it('returns a message', async () => {
