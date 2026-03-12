@@ -1,5 +1,9 @@
 name: Real CI Pipeline
 
+defaults:
+  run:
+    working-directory: my-app
+
 # Workflow-level environment variables
 env:
   APP_ENV: production
